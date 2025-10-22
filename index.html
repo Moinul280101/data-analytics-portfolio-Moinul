@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Portfolio</title>
+  <style>
+    section {
+  margin: 60px auto;
+  padding: 50px 30px;
+  border: 4px solid rgba(37, 99, 235, 0.7); /* glowing border */
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05); /* subtle glassy look */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(67, 56, 202, 0.5), 0 0 40px rgba(37, 99, 235, 0.6);
+  animation: sectionGlow 6s infinite alternate;
+}
+
+/* === Section Glow Animation === 
+@keyframes sectionGlow {
+  0% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(67, 56, 202, 0.9), 0 0 80px rgba(37, 99, 235, 0.8); }
+  100% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+}*/
+    :root {
+      --bg: #f9fafb;
+      --text: #333;
+      --card-bg: rgba(26, 20, 20, 0.069);
+      --primary: #2563eb;
+      --secondary: #4338ca;
+    }
+
+    body.dark {
+      --bg: #111827;
+      --text: #e5e7eb;
+      --card-bg: #1f2937;
+      --primary: #3b82f6;
+      --secondary: #6366f1;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero {
+  text-align: center;
+  padding: 100px 20px;
+  background:url("https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  color: white;
+  position: relative;
+  border: 6px solid rgba(37, 99, 235, 0.8); /* glowing border */
+  border-radius: 20px; /* smooth edges */
+  box-shadow: 0 0 25px rgba(67, 56, 202, 0.7), 0 0 50px rgba(37, 99, 235, 0.6); /* VFX glow */
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.45); /* dark overlay */
+  z-index: 0;
+}
+
+/* Neon glow animation */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 15px rgba(67, 56, 202, 0.7), 0 0 30px rgba(37, 99, 235, 0.6); }
+  50% { box-shadow: 0 0 30px rgba(67, 56, 202, 1), 0 0 60px rgba(37, 99, 235, 1); }
+  100% { box-shadow: 0 0 15px rgba(67, 56, 202, 0.7), 0 0 30px rgba(37, 99, 235, 0.6); }
+}
+
+.hero {
+  animation: glowPulse 4s infinite alternate;
+}
+
+.hero * {
+  position: relative;
+  z-index: 1;
+}
+
+    /*.hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: url("https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero * { position: relative; z-index: 1; }
+    .hero h1 { 
+      font-size: 2.8rem; 
+      margin-bottom: 10px; 
+      animation: zoomIn 1.2s ease forwards;
+    }
+    .hero p { 
+      font-size: 1.2rem; 
+      margin-bottom: 20px; 
+      animation: fadeInUp 1.5s ease forwards;
+    }*/
+    .btn {
+      background: rgb(243, 220, 220);
+      color: var(--primary);
+      padding: 10px 18px;
+      margin: 5px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.8s ease forwards;
+    
+
+    }
+    .btn:hover { background: #e5e7eb; }
+
+    /* Dark mode button */
+    .toggle-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 8px 12px;
+      background: white;
+      color: var(--primary);
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+    }
+    body.dark .toggle-btn {
+      background: #1f2937;
+      color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 { 
+      text-align: center; 
+      font-size: 2rem; 
+      margin-bottom: 20px; 
+      color: var(--primary);
+    }
+    section p { text-align: center; }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      font-weight: 500;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .skill-card:hover { transform: scale(1.05); }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .project-card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+     transition: transform 0.3s, background 0.3s;
+     /* === Section Glow Animation === */
+@keyframes sectionGlow {
+  0% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(67, 56, 202, 0.9), 0 0 80px rgba(37, 99, 235, 0.8); }
+  100% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+}
+    }
+    .project-card:hover { transform: scale(1.05); }
+    .project-card h3 { margin-top: 0; color: var(--primary); }
+    .project-card .tech { font-size: 0.9rem; font-weight: bold; color: var(--secondary); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background: var(--secondary);
+      color: white;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zoomIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .btn { padding: 8px 14px; font-size: 0.9rem; }
+      section h2 { font-size: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 80px 15px; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero p { font-size: 0.9rem; }
+      .btn { display: block; margin: 8px auto; width: fit-content; }
+      section { margin: 40px auto; }
+    }
+        @keyframes glowPulse {
+      0% { box-shadow: 0 0 15px rgba(67, 56, 202, 0.7), 0 0 30px rgba(37, 99, 235, 0.6); }
+      50% { box-shadow: 0 0 40px rgba(67, 56, 202, 1), 0 0 80px rgba(37, 99, 235, 1); }
+      100% { box-shadow: 0 0 15px rgba(67, 56, 202, 0.7), 0 0 30px rgba(37, 99, 235, 0.6); }
+    }
+
+    @keyframes sectionGlow {
+      0% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(67, 56, 202, 0.9), 0 0 80px rgba(37, 99, 235, 0.8); }
+      100% { box-shadow: 0 0 20px rgba(67, 56, 202, 0.6), 0 0 40px rgba(37, 99, 235, 0.5); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+    <h1 id="name"></h1>
+    <p id="tagline"></p>
+    <a id="emailLink" class="btn">📧 Contact Me</a>
+    <a id="linkedinLink" class="btn" target="_blank">🔗 LinkedIn</a>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p id="aboutText"></p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills" id="skillsContainer"></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects" id="projectsContainer"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> <span id="footerName"></span> | Data Analytics Portfolio
+  </footer>
+
+  <script>
+    // Profile Data
+    const profile = {
+      name: "Md Moinul Haque SK",
+      tagline: " Data Analyst | Transforming Data into Insights",
+      email: "sbadsha700@gmail.com",
+      linkedin: "md-moinul-haque-sk-a3b12523a",
+      about:"I am a passionate Data Analytics professional with a strong foundation in statistical analysis, data visualization, and predictive modeling. With experience in Python, SQL, Power BI, and Tableau, I specialize in turning complex datasets into actionable insights that support data-driven decision making. I enjoy building interactive dashboards, predictive models, and automated ETL pipelines that optimize business processes and uncover growth opportunities. Beyond technical skills, I bring strong problem-solving abilities, attention to detail, and clear communication, which help me explain analytical findings to both technical and non-technical audiences. My career goal is to contribute to innovative organizations by applying data science and analytics to real-world challenges, driving measurable business impact and continuous improvement.",
+
+      skills: [
+        "Python (Pandas, NumPy, Matplotlib, Scikit-learn)",
+        "SQL & Relational Databases",
+        "Power BI & Tableau",
+        "Excel & Google Sheets",
+        "Statistics & Machine Learning",
+        "Data Cleaning & ETL"
+      ],
+      projects: [
+        {
+          title: "Customer Churn Prediction",
+          
+          desc: "Developed a machine learning model to predict customer churn with 85% accuracy, helping improve retention strategy.",
+          tech: "Python, Scikit-learn, Pandas, SQL"
+        },
+        {
+          title: "Sales Dashboard",
+          desc: "Created an interactive Power BI dashboard that visualized regional sales KPIs and performance trends.",
+          tech: "Power BI, DAX, Excel"
+        },
+        {
+          title: "Web Analytics Insights",
+          desc: "Analyzed website traffic data to identify patterns in user engagement and conversion optimization.",
+          tech: "Google Analytics, SQL, Python"
+        },
+         {
+          title: "Web Analytics Insights",
+          desc: "Analyzed website traffic data to identify patterns in user engagement and conversion optimization.",
+          tech: "Google Analytics, SQL, Python"
+        }
+      ]
+    };
+
+    // Fill Hero
+    document.getElementById("name").textContent = profile.name;
+    document.getElementById("tagline").textContent = profile.tagline;
+    document.getElementById("emailLink").href = "mailto:" + profile.email;
+    document.getElementById("linkedinLink").href = profile.linkedin;
+
+    // About
+    document.getElementById("aboutText").textContent = profile.about;
+
+    // Skills
+    const skillsContainer = document.getElementById("skillsContainer");
+    profile.skills.forEach(skill => {
+      const div = document.createElement("div");
+      div.className = "skill-card";
+      div.textContent = skill;
+      skillsContainer.appendChild(div);
+    });
+
+    // Projects
+    const projectsContainer = document.getElementById("projectsContainer");
+    profile.projects.forEach(proj => {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      card.innerHTML = `
+        <h3>${proj.title}</h3>
+        <p>${proj.desc}</p>
+        <p class="tech">${proj.tech}</p>
+      `;
+      projectsContainer.appendChild(card);
+    });
+
+    // Footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("footerName").textContent = profile.name;
+
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const btn = document.querySelector(".toggle-btn");
+      btn.textContent = document.body.classList.contains("dark") ? "☀️ Light" : "🌙 Dark";
+    }
+
+    // Scroll reveal animation
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
